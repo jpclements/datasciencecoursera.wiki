@@ -1,1 +1,5 @@
-Welcome to the datasciencecoursera wiki!
+# Welcome to the datasciencecoursera wiki!
+
+Notes for the classes
+
+[R Programming](R Programming Class Notes)
