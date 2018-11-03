@@ -2,4 +2,4 @@
 
 Notes for the classes
 
-[R Programming](R Programming Class Notes)
+* [R Programming](R-Programming-Class-Notes)
