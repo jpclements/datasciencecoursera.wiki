@@ -233,3 +233,85 @@ x   1    2    3
 y  10   11   12
 ```
 
+### Data Types - Factors
+
+- used to represent categorical data
+- ordered or unordered
+- think of as integer vector where each integer has a _label_
+- treated specially by modeling functions like ```lm()``` and ```glm()```
+- using factors with labels is better than using integers because factors are self-describing
+  - having labels like "Male" and "Female" are better than 1 and 2
+
+```R
+> x <- factor(c("yes", "yes", "no", "yes", "no"))
+> x
+[1] yes yes no yes no
+Levels: no yes # listed in alpha order
+> table(x)
+x
+no yes
+ 2   3
+> unclass(x)
+[1] 2 2 1 2 1
+attr(,"levels")
+[1] "no" "yes"
+```
+
+- ```table()``` builds a table of counts at each combination of factor levels
+- ```unclass()``` removes object class and displays internal object value
+
+- the order can be set using ```labels``` argument to ```factor()```
+- can be important in linear modeling because the 1st level is used as the baseline level
+
+```R
+> x <- factor(c("yes", "yes", "no", "yes", "no"),
+              levels = c("yes", "no"))
+> x
+[1] yes yes no yes no
+Levels: yes no
+```
+
+### Data Types - Missing Values
+
+- denoted by ```NA``` or ```NaN```
+- ```is.na()``` tests objects if they are ```NA```
+- ```is.nan()``` tests for ```NaN```
+- ```NA``` values have class info: integer ```NA```, character ```NA```, etc. missing value indicator
+- ```NaN``` value is also ```NA``` but the converse is not true. not a number
+
+```R
+> x <- c(1, 2, NA, 10, 3)
+> is.na(x)
+[1] FALSE FALSE TRUE FALSE FALSE
+> is.nan(x)
+[1] FALSE FALSE FALSE FALSE FALSE
+> x <- c(1, 2, NaN, NA, 4)
+> is.na(x)
+[1] FALSE FALSE TRUE TRUE FALSE
+> is.nan(x)
+[1] FALSE FALSE TRUE FALSE FALSE
+```
+
+### Data Types - Data Frames
+
+- used to store tabular data
+- represents as a special kind of list where every element of the list has to have the same length
+- each element is a "column" and the length of each element of the list is the number of rows
+- can store different classes of objects in each column
+- has a special attribute ```row.names()```
+- usually create by calling ```read.table()``` or ```read.csv()```
+- ```data.matrix()``` converts to a matrix
+
+```R
+> x <- data.frame(foo = 1:4, bar = c(T, T, F, F))
+> x
+  foo    bar
+1   1   TRUE
+2   2   TRUE
+3   3  FALSE
+4   4  FALSE
+> nrow(x)
+[1] 4
+> ncol(x)
+[1] 2
+```
